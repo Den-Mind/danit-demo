@@ -1,0 +1,136 @@
+=== STEP 1: Get all existing students ===
+GET http://127.0.0.1:5000/students -> Status: 200
+[]
+
+=== STEP 2: Create student #1 ===
+POST http://127.0.0.1:5000/students -> Status: 201
+{
+  "age": 19,
+  "first_name": "Кек",
+  "id": 1,
+  "last_name": "Кекович"
+}
+
+=== STEP 2: Create student #2 ===
+POST http://127.0.0.1:5000/students -> Status: 201
+{
+  "age": 20,
+  "first_name": "Ян",
+  "id": 2,
+  "last_name": "Яновский"
+}
+
+=== STEP 2: Create student #3 ===
+POST http://127.0.0.1:5000/students -> Status: 201
+{
+  "age": 18,
+  "first_name": "Кто",
+  "id": 3,
+  "last_name": "Ктотовский"
+}
+
+=== STEP 3: Get info about all existing students ===
+GET http://127.0.0.1:5000/students -> Status: 200
+[
+  {
+    "age": 19,
+    "first_name": "Кек",
+    "id": 1,
+    "last_name": "Кекович"
+  },
+  {
+    "age": 20,
+    "first_name": "Ян",
+    "id": 2,
+    "last_name": "Яновский"
+  },
+  {
+    "age": 18,
+    "first_name": "Кто",
+    "id": 3,
+    "last_name": "Ктотовский"
+  }
+]
+
+=== STEP 4: Patch student age ===
+PATCH http://127.0.0.1:5000/students/2 -> Status: 200
+{
+  "age": 21,
+  "first_name": "Ян",
+  "id": 2,
+  "last_name": "Яновский"
+}
+
+=== STEP 5: Get info about 2nd student ===
+GET http://127.0.0.1:5000/students/2 -> Status: 200
+{
+  "age": 21,
+  "first_name": "Ян",
+  "id": 2,
+  "last_name": "Яновский"
+}
+
+=== STEP 6: Update name, lastname ,and age 3rd student ===
+PUT http://127.0.0.1:5000/students/3 -> Status: 200
+{
+  "age": 22,
+  "first_name": "Еще",
+  "id": 3,
+  "last_name": "Ещевевич"
+}
+
+=== STEP 7: Get info about 3rd student ===
+GET http://127.0.0.1:5000/students/3 -> Status: 200
+{
+  "age": 22,
+  "first_name": "Еще",
+  "id": 3,
+  "last_name": "Ещевевич"
+}
+
+=== STEP 8: Get info about all existing students ===
+GET http://127.0.0.1:5000/students -> Status: 200
+[
+  {
+    "age": 19,
+    "first_name": "Кек",
+    "id": 1,
+    "last_name": "Кекович"
+  },
+  {
+    "age": 21,
+    "first_name": "Ян",
+    "id": 2,
+    "last_name": "Яновский"
+  },
+  {
+    "age": 22,
+    "first_name": "Еще",
+    "id": 3,
+    "last_name": "Ещевевич"
+  }
+]
+
+=== STEP 9: Delete 1st student ===
+DELETE http://127.0.0.1:5000/students/1 -> Status: 200
+{
+  "message": "Student with id 1 deleted"
+}
+
+=== STEP 10: Get info about all existing students ===
+GET http://127.0.0.1:5000/students -> Status: 200
+[
+  {
+    "age": 21,
+    "first_name": "Ян",
+    "id": 2,
+    "last_name": "Яновский"
+  },
+  {
+    "age": 22,
+    "first_name": "Еще",
+    "id": 3,
+    "last_name": "Ещевевич"
+  }
+]
+
